@@ -1,0 +1,63 @@
+@extends('layouts.master')
+@section('bannerclass')
+<div class="order-banner internalbanner">
+@endsection
+
+@section('bannercontent')
+<h2>Give Us Your <span class="brightredtext">Feedback</span></h2>
+@endsection
+
+@section('maincontent')
+@if( Session::has( 'success' ))
+  <div class="alert alert-success alert-block flashmsg">
+    {{ Session::get( 'success' ) }}
+  </div>
+@endif
+<div class="mainfeedback" id="mainfeedback">
+<div class="container-fluid">
+<div class="main-container">
+<div class="col-lg-6">
+<h3 class="redtext">Feedback</h3>
+<form method="post" action="/feedback" class="formwidth form-horizontal" >
+  {{ csrf_field() }}
+  <label for="name">Your Name</label>
+  <div class="input-group col-lg-8 col-lg-8 col-md-8 col-sm-6 col-xs-10">
+    <span class="input-group-addon"><span class="glyphicon glyphicon-user"></span></span>
+    <input type="text" name="name" id="name" class="form-control" placeholder="Your Name" required/>
+  </div>
+<label for="contactno">Contact number</label>
+<div class="input-group col-lg-8 col-md-8 col-sm-6 col-xs-10">
+  <span class="input-group-addon"><span class="glyphicon glyphicon-phone"></span></span>
+  <input type="tel" name="contactno" id="contactno" class="form-control" placeholder="Contact number" required/>
+</div>
+<label for="email">Email</label>
+<div class="input-group col-lg-8 col-lg-8 col-md-8 col-sm-6 col-xs-10">
+  <span class="input-group-addon"><span class="glyphicon glyphicon-envelope"></span></span>
+  <input type="email" name="email" id="email" class="form-control" placeholder="Email address" required/>
+</div>
+<label for="message">Message</label>
+<div class="input-group col-lg-8 col-lg-8 col-md-8 col-sm-6 col-xs-10">
+  <textarea name="message" rows="4" id="message" class="form-control" placeholder="Message" required></textarea>
+</div>
+  @include('layouts.errors')
+  <br />
+  <button type="submit" class="btn btn-success">Submit</button>
+</form>
+</div>
+<div class="col-lg-6 rest-location">
+<h3 class="redtext"> Restaurant Locations</h3>
+<div>
+<h4>Danforth</h4>
+<p>2632, Danforth Avenue,<br>
+Toronto, Ontario, M4C1L7</p>
+  </div>
+<div>
+  <h4>Bayview</h4>
+<p>1560, Bayview Avenue,<br>
+Toronto, Ontario, M4G3B8</p>
+</div>
+</div>
+</div><!-- /.main-container-->
+</div><!-- /.container-fluid -->
+</div><!-- /.second-banner -->
+@endsection

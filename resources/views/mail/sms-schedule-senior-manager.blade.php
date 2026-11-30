@@ -1,0 +1,1 @@
+Hi, {{$senior->name}}; There is a request to update the schedule for {{$location->shortname}} on the date {{$start->format('d, M')}} to {{$end->format('d, M Y')}}
